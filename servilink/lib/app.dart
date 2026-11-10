@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:servilink/core/navigation/app_router.dart';
+import 'package:servilink/core/theme/app_theme.dart';
+
+class ServiLinkApp extends StatefulWidget {
+  const ServiLinkApp({super.key, this.bootstrapMessage});
+
+  final String? bootstrapMessage;
+
+  @override
+  State<ServiLinkApp> createState() => _ServiLinkAppState();
+}
+
+class _ServiLinkAppState extends State<ServiLinkApp> {
+  late final GoRouter _router = AppRouter.create();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'ServiLink',
+      debugShowCheckedModeBanner: false,
+      routerConfig: _router,
+      theme: AppTheme.lightTheme,
+    );
+  }
+}

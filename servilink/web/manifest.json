@@ -1,11 +1,11 @@
 {
-    "name": "servilink",
-    "short_name": "servilink",
+    "name": "ServiLink",
+    "short_name": "ServiLink",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F6F8FB",
+    "theme_color": "#0B3B70",
+    "description": "Aplicación móvil para conectar clientes con profesionales de servicios para el hogar.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

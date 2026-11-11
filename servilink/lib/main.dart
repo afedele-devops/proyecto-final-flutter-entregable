@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'app.dart';
+import 'package:servilink/app.dart';
+import 'package:servilink/injection_container.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,13 +41,8 @@ Future<void> main() async {
 
   try {
     await Supabase.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
-
-    final services = GetIt.instance;
-    if (!services.isRegistered<SupabaseClient>()) {
-      services.registerLazySingleton<SupabaseClient>(
-        () => Supabase.instance.client,
-      );
-    }
+    // Configure injection container after Supabase initialization
+    configureDependencies();
 
     runApp(const ServiLinkApp());
   } catch (error) {

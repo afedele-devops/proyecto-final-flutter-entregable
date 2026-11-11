@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:servilink/core/repository/auth_repository.dart';
+import 'package:servilink/core/repository/auth_repository_impl.dart';
 import 'package:servilink/core/repository/service_order_repository.dart';
 import 'package:servilink/core/repository/service_order_repository_impl.dart';
 import 'package:servilink/core/repository/specialty_repository.dart';
@@ -22,6 +24,12 @@ void configureDependencies() {
   if (!getIt.isRegistered<ServiceOrderRepository>()) {
     getIt.registerLazySingleton<ServiceOrderRepository>(
       () => ServiceOrderRepositoryImpl(getIt<SupabaseClient>()),
+    );
+  }
+
+  if (!getIt.isRegistered<AuthRepository>()) {
+    getIt.registerLazySingleton<AuthRepository>(
+      () => AuthRepositoryImpl(getIt<SupabaseClient>()),
     );
   }
 }

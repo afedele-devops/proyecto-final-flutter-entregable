@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">#FFF6F8FB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/servilink_splash</item>
+        <item name="android:windowBackground">#FFF6F8FB</item>
+    </style>
+
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">#FFF6F8FB</item>
+    </style>
+</resources>

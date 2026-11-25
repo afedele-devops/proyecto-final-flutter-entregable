@@ -17,16 +17,28 @@ class AuthRepositoryImpl implements AuthRepository {
     required String lastName,
     required UserRole role,
     String? phone,
+    String? specialtyId,
+    String? providerDescription,
+    int? experienceYears,
   }) async {
+    final metadata = <String, dynamic>{
+      'first_name': firstName.trim(),
+      'last_name': lastName.trim(),
+      'phone': phone?.trim(),
+      'role': role.databaseValue,
+    };
+    if (specialtyId != null) metadata['specialty_id'] = specialtyId;
+    if (providerDescription != null) {
+      metadata['provider_description'] = providerDescription.trim();
+    }
+    if (experienceYears != null) {
+      metadata['experience_years'] = experienceYears;
+    }
+
     final response = await _client.auth.signUp(
       email: email.trim(),
       password: password,
-      data: {
-        'first_name': firstName.trim(),
-        'last_name': lastName.trim(),
-        'phone': phone?.trim(),
-        'role': role.databaseValue,
-      },
+      data: metadata,
     );
 
     final user = response.user;
@@ -57,6 +69,22 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> signOut() => _client.auth.signOut();
+
+  @override
+  Future<void> sendPasswordResetEmail(
+    String email, {
+    String? redirectTo,
+  }) async {
+    await _client.auth.resetPasswordForEmail(
+      email.trim(),
+      redirectTo: redirectTo,
+    );
+  }
+
+  @override
+  Future<void> updatePassword(String password) async {
+    await _client.auth.updateUser(UserAttributes(password: password));
+  }
 
   @override
   UserModel? get currentUser {

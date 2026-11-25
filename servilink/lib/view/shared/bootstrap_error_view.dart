@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 class BootstrapErrorView extends StatelessWidget {
-  const BootstrapErrorView({required this.message, super.key});
+  const BootstrapErrorView({required this.message, this.onRetry, super.key});
 
   final String message;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -18,10 +19,14 @@ class BootstrapErrorView extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.cloud_off_outlined,
-                  size: 56,
-                  color: colorScheme.error,
+                Container(
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: colorScheme.error, width: 2),
+                  ),
+                  child: Icon(Icons.close, size: 34, color: colorScheme.error),
                 ),
                 const SizedBox(height: 20),
                 Text(
@@ -31,16 +36,25 @@ class BootstrapErrorView extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  message,
+                  'Hubo un problema al iniciar la aplicación. Inténtalo de nuevo.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge
                       ?.copyWith(color: colorScheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Revisa la configuración de Supabase y vuelve a iniciar la aplicación.',
+                  'Detalle técnico: $message',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: 240,
+                  height: 48,
+                  child: FilledButton(
+                    onPressed: onRetry,
+                    child: const Text('Reintentar'),
+                  ),
                 ),
               ],
             ),

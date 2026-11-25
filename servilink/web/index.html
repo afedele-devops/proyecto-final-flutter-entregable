@@ -19,6 +19,7 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Aplicación móvil para conectar clientes con profesionales de servicios para el hogar.">
+  <meta name="application-name" content="ServiLink">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,6 +32,19 @@
 
   <title>ServiLink</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    const appTitle = 'ServiLink';
+    const titleElement = document.querySelector('title');
+    const keepAppTitle = () => {
+      if (document.title !== appTitle) document.title = appTitle;
+    };
+    new MutationObserver(keepAppTitle).observe(titleElement, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+    keepAppTitle();
+  </script>
 </head>
 <body>
   <!--

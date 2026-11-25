@@ -23,7 +23,8 @@ ios/ServiceDefinitions.json
 ios/Runner/GeneratedPluginRegistrant.*
 macos/Flutter/GeneratedPluginRegistrant.swift
 
-#supabase migrations
+# supabase migrations - templates
 supabase/migrations/
+supabase/templates/
 
 

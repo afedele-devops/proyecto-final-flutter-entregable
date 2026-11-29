@@ -217,7 +217,7 @@ class _RegisterProviderViewState extends State<RegisterProviderView> {
                 onPressed: _submit,
               ),
               AuthTextLink(
-                label: 'Volver al acceso',
+                label: 'Ya tengo cuenta',
                 onPressed: () => context.go(RouteNames.login),
               ),
             ],

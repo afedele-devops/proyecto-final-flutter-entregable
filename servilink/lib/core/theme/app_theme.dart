@@ -12,12 +12,32 @@ class AppTheme {
       error: AppColors.error,
       brightness: Brightness.light,
     );
-
+    final baseTextTheme = ThemeData.light().textTheme;
+    final appTextTheme = baseTextTheme.copyWith(
+      displayLarge: GoogleFonts.poppins(textStyle: baseTextTheme.displayLarge),
+      displayMedium: GoogleFonts.poppins(
+        textStyle: baseTextTheme.displayMedium,
+      ),
+      displaySmall: GoogleFonts.poppins(textStyle: baseTextTheme.displaySmall),
+      headlineLarge: GoogleFonts.poppins(
+        textStyle: baseTextTheme.headlineLarge,
+      ),
+      headlineMedium: GoogleFonts.poppins(
+        textStyle: baseTextTheme.headlineMedium,
+      ),
+      headlineSmall: GoogleFonts.poppins(
+        textStyle: baseTextTheme.headlineSmall,
+      ),
+      bodyLarge: GoogleFonts.poppins(textStyle: baseTextTheme.bodyLarge),
+      bodyMedium: GoogleFonts.poppins(textStyle: baseTextTheme.bodyMedium),
+      bodySmall: GoogleFonts.poppins(textStyle: baseTextTheme.bodySmall),
+    );
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.background,
       fontFamily: GoogleFonts.poppins().fontFamily,
+      textTheme: appTextTheme,
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

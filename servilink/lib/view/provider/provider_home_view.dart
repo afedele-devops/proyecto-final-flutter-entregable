@@ -4,6 +4,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:servilink/core/model/profile_model.dart';
+import 'package:servilink/core/navigation/app_router.dart';
 import 'package:servilink/core/navigation/route_names.dart';
 import 'package:servilink/core/theme/app_colors.dart';
 import 'package:servilink/core/theme/app_typography.dart';
@@ -20,13 +21,35 @@ class ProviderHomeView extends StatefulWidget {
   State<ProviderHomeView> createState() => _ProviderHomeViewState();
 }
 
-class _ProviderHomeViewState extends State<ProviderHomeView> {
+class _ProviderHomeViewState extends State<ProviderHomeView> with RouteAware {
   late final ProviderHomeViewModel _viewModel = getIt<ProviderHomeViewModel>();
+  ModalRoute<dynamic>? _route;
 
   @override
   void initState() {
     super.initState();
     _viewModel.loadDashboard(widget.profile?.id);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route == _route) return;
+    if (_route != null) providerHomeRouteObserver.unsubscribe(this);
+    _route = route;
+    if (route != null) providerHomeRouteObserver.subscribe(this, route);
+  }
+
+  @override
+  void didPopNext() {
+    _viewModel.loadDashboard(widget.profile?.id);
+  }
+
+  @override
+  void dispose() {
+    providerHomeRouteObserver.unsubscribe(this);
+    super.dispose();
   }
 
   @override

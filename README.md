@@ -2,7 +2,7 @@
 
 **Conectando personas con servicios de confianza.**
 
-ServiLink es una aplicación móvil pensada para acercar a las personas que necesitan resolver un problema en su hogar con profesionales independientes que ofrecen esos servicios. La primera etapa se enfoca en electricistas, plomeros y cerrajeros.
+ServiLink es una aplicación pensada para acercar a las personas que necesitan resolver un problema en su hogar con profesionales independientes que ofrecen esos servicios. La primera etapa contempla especialidades como limpieza, electricidad, plomería y cerrajería.
 
 ## El espíritu de la aplicación
 
@@ -38,4 +38,30 @@ El alcance inicial prioriza el flujo principal entre cliente y prestador. La pla
 
 ## Estado del proyecto
 
-ServiLink se encuentra en su etapa inicial de desarrollo. Este repositorio contiene la base Flutter sobre la que se construirá el MVP.
+ServiLink cuenta con una primera versión MVP desarrollada en Flutter para Android y web. Esta entrega implementa los flujos principales entre clientes y prestadores; sus limitaciones funcionales y los detalles técnicos se describen en el manual técnico.
+
+## Configuración local
+
+La configuración de Supabase se pasa al compilar o ejecutar la app; `.env` no es
+un asset y no debe añadirse a `pubspec.yaml`.
+
+1. Copia `servilink/.env.example` a `servilink/.env` y completa las variables.
+2. Desde Bash, ejecuta los comandos en la carpeta `servilink`:
+
+```bash
+set -a
+source .env
+set +a
+flutter run \
+  --dart-define="SUPABASE_URL=$SUPABASE_URL" \
+  --dart-define="SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+```
+
+Para generar la web, usa el mismo comando sustituyendo `flutter run` por
+`flutter build web`. Los valores incluidos con `--dart-define` forman parte
+del cliente compilado y son visibles para sus usuarios. Usa únicamente la
+clave pública/publishable de Supabase; nunca incluyas una `service_role` key.
+
+## Manual técnico
+
+Consulta el [manual técnico de ServiLink en PDF](servilink/docs/Manual%20t%C3%A9cnico.pdf).

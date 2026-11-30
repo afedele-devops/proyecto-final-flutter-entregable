@@ -68,3 +68,12 @@ Para los pasos detallados de conexión al backend de evaluación, consulta el
 ## Manual técnico
 
 Consulta el [manual técnico de ServiLink en PDF](servilink/docs/Manual%20t%C3%A9cnico.pdf).
+
+## Mapa de navegación (Penpot)
+
+Prototipo visual de ServiLink que reúne las pantallas de autenticación y los
+flujos principales para clientes y prestadores. Permite explorar el registro,
+el inicio de sesión, la recuperación de contraseña y las vistas de inicio de
+cada perfil.
+
+[Explorar el mapa de navegación interactivo en Penpot](https://design.penpot.app/?screen=viewer&file-id=7d3e61e0-34c6-81f6-8009-064bd3287c0b&page-id=1703bf08-337f-46fc-aa93-f2afd6d28d84&section=interactions&index=4&share-id=e0b72ef6-f533-4657-a206-6f94881f6107)

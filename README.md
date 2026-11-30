@@ -62,6 +62,9 @@ Para generar la web, usa el mismo comando sustituyendo `flutter run` por
 del cliente compilado y son visibles para sus usuarios. Usa únicamente la
 clave pública/publishable de Supabase; nunca incluyas una `service_role` key.
 
+Para los pasos detallados de conexión al backend de evaluación, consulta el
+[manual del evaluador](servilink/docs/Manual%20del%20evaluador.md).
+
 ## Manual técnico
 
 Consulta el [manual técnico de ServiLink en PDF](servilink/docs/Manual%20t%C3%A9cnico.pdf).
